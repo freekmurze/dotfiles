@@ -321,6 +321,26 @@ All skills live in `config/claude/skills/` and are version-controlled. On a new 
 | `ui` | Explore, build, and refine UI through the ui.sh MCP server |
 | `grill-me` | Interrogate a plan until every branch of the decision tree is resolved |
 
+**Product polish**
+
+The [Polish Your Product workflow](https://aiforui.dev/polish) runs these five skills in order:
+
+1. [`emil-break-ui`](config/claude/skills/emil-break-ui/SKILL.md): stress-test realistic worst-case data, empty states, and long lists.
+2. [`emil-fix-layout-shift`](config/claude/skills/emil-fix-layout-shift/SKILL.md): find and fix jumping content, with a bundled browser recorder for before/after videos.
+3. [`emil-mobile-native`](config/claude/skills/emil-mobile-native/SKILL.md): the existing skill for mobile viewport, touch, keyboard, and safe-area fixes.
+4. [`emil-review-animations`](config/claude/skills/emil-review-animations/SKILL.md): review motion against the bundled animation standards.
+5. [`emil-design-eng`](config/claude/skills/emil-design-eng/SKILL.md): review interaction details and UI polish.
+
+Ask the agent:
+
+```text
+Run emil-break-ui, emil-fix-layout-shift, emil-mobile-native, emil-review-animations, and emil-design-eng on this app, in that order. Apply each one's fixes before starting the next.
+```
+
+The four newly imported skills come from [emilkowalski/skills at f2a50de](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf), with their MIT licenses and bundled references. Names and cross-references match the existing `emil-` skills; optional choreography references link to the pinned upstream guide. The layout-shift recorder requires `playwright-core`, Chrome, and FFmpeg in the project where it is used; installation does not run it or install those dependencies.
+
+These directories are picked up by the existing Claude Code symlink and Codex link watcher after the local dotfiles checkout is updated. Amp uses a separate path: `.github/workflows/sync-amp-skills.yml` runs on skill changes pushed to `main`, but publishes only entries reviewed in the personal Amp skills repository's `tools/policy.json` allowlist. Adding a new directory here does not add it to that allowlist.
+
 ### Scoped Plugins
 
 Any directory under `skills/` with a `.claude-plugin/plugin.json` loads as a plugin named `<name>@skills-dir`. Plugins can be turned off globally and enabled per repository, so situational skills cost nothing in unrelated sessions.
