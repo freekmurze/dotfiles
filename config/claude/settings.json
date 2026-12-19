@@ -63,7 +63,6 @@
     ],
     "defaultMode": "auto"
   },
-  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "simplify": "user-invocable-only",
     "update-config": "user-invocable-only",

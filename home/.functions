@@ -113,3 +113,8 @@ function git-prune-local() {
 function clone() {
   gh repo clone "$1" "${@:2}"
 }
+
+# Download a video as mp4
+function yt() {
+  yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "%(title)s.%(ext)s" "$1"
+}
